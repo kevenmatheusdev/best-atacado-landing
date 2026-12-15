@@ -1,0 +1,170 @@
+.section {
+  color: #fff;
+  font-size: min(1rem, .9vw);
+  padding: 10.5em 0 4.5em;
+}
+
+.layout {
+  width: 93.25em;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 35em 56.5em;
+  gap: 4em;
+  align-items: start;
+}
+
+.intro { position: relative; padding-top: .2em; }
+
+.intro::after {
+  content: "";
+  display: block;
+  width: 25em;
+  aspect-ratio: 400 / 294;
+  margin: 1.65em 0 0 -.15em;
+  background: url("/images/duvidas.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 1.5em #ff54002b);
+}
+
+.label {
+  width: fit-content;
+  font-size: 1.6em;
+  line-height: 1.2;
+  padding-bottom: .22em;
+  border-bottom: 2px solid #ff6500;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.title {
+  margin: .23em 0 .08em;
+  font-size: 4.75em;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -.023em;
+}
+
+.title span {
+  color: #ff6500;
+  font-weight: 800;
+  font-size: 1.2em;
+  letter-spacing: -.045em;
+}
+
+.description {
+  color: #c7c2bf;
+  font-size: 1.8em;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  font-weight: 500;
+}
+
+.description strong { display: block; color: #fff; font-weight: 600; }
+
+.questions {
+  display: grid;
+  gap: .9em;
+}
+
+.item {
+  position: relative;
+  border-radius: 2.5em;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(110deg, #170d08, #0b0806 19%, #0c0806 89%, #170c05) padding-box,
+    linear-gradient(#ff7900, #cc4c00 24%, #4c1c00 76%, #8d3100) border-box;
+  box-shadow: 0 0 1.2em #ff550036, inset 0 0 1.5em #ff650011;
+}
+
+.item::before, .item::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  width: 64%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #ff6200 34%, #ffedaa 49%, #ff5a00 62%, transparent);
+  filter: drop-shadow(0 0 2px #ff7300) drop-shadow(0 0 6px #ff5200);
+}
+
+.item::before { top: -1px; }
+.item::after { bottom: -1px; left: 13%; width: 74%; }
+
+.item summary {
+  display: grid;
+  grid-template-columns: 6.75em 1fr 3.75em;
+  align-items: center;
+  min-height: 7.55em;
+  padding: 1em 2.45em 1em 2.9em;
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+
+.item summary::-webkit-details-marker { display: none; }
+.item summary:focus-visible { outline: none; }
+.item:has(summary:focus-visible) { outline: 2px solid #ffb56a; outline-offset: 3px; }
+
+.icon {
+  width: 3.7em;
+  height: 3.7em;
+  color: #ff6500;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 .16em .45em #ff520033);
+}
+
+.item summary > span:first-of-type {
+  font: 600 1.94em/1.25 var(--font-sora), sans-serif;
+  letter-spacing: -.05em;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  color: #ffb94d;
+  background: #371400;
+  border-radius: 50%;
+  transition: background .2s;
+}
+
+.toggle svg {
+  width: 60%;
+  height: 60%;
+  filter: drop-shadow(0 0 2px #ff5400);
+  transition: transform .22s ease;
+}
+
+.item[open] .toggle svg { transform: rotate(45deg); }
+.item summary:hover .toggle, .item[open] .toggle { background: #632200; }
+
+.item p {
+  color: #dfd8d3;
+  font-size: max(1rem, 1.4em);
+  font-weight: 500;
+  line-height: 1.55;
+  margin: -.4em 12% 1.4em 17%;
+}
+
+@media (max-width: 1000px) {
+  .section { font-size: 1rem; padding: 4rem 0; }
+  .layout { width: min(42rem, 100% - 2.5rem); grid-template-columns: 1fr; gap: 2rem; }
+  .intro::after { position: absolute; top: 1rem; right: 0; width: 32%; margin: 0; }
+  .label { font-size: clamp(.8rem, 2.6vw, 1.1rem); }
+  .title { font-size: clamp(1.6rem, 8vw, 3.75rem); margin-block: .4em; }
+  .description { font-size: clamp(1rem, 3vw, 1.3rem); }
+  .item { border-radius: 1.5rem; }
+  .item summary { padding: 1rem 1.25rem; min-height: 5.5rem; grid-template-columns: 3.75rem 1fr 2.5rem; gap: .75rem; }
+  .item summary > span:first-of-type { font-size: 1.35rem; }
+  .icon { width: 2.65rem; height: 2.65rem; }
+  .item p { font-size: 1.0625rem; margin: 0 1.5rem 1.4rem 5.75rem; }
+}
+
+@media (max-width: 560px) {
+  .intro::after { top: 1.625rem; }
+  .questions { gap: .8rem; }
+  .item summary { padding: 1rem .85rem; min-height: 4.75rem; grid-template-columns: 2rem 1fr 1.9rem; }
+  .item summary > span:first-of-type { font-size: 1rem; line-height: 1.35; letter-spacing: -.035em; }
+  .icon { width: 2rem; height: 2rem; }
+  .item p { font-size: .96rem; margin: 0 1.25rem 1.25rem; }
+}

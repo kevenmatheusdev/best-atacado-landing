@@ -1,0 +1,113 @@
+.footer {
+  --orange: #ff6500;
+  font-size: clamp(.875rem, 1.015vw, 1.35rem);
+  color: #faf9f7;
+}
+
+.inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 99em;
+  min-height: 7em;
+  margin-inline: auto;
+  padding: 1.5em 2em;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.45;
+}
+
+.brand, .location, .credit {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  white-space: nowrap;
+}
+
+.brand {
+  font: 750 1.31em/.98 var(--font-sora), sans-serif;
+  letter-spacing: -.025em;
+  margin-right: 2.15em;
+}
+
+.footer svg, .footer strong { color: var(--orange); }
+.footer strong { font-weight: 750; }
+.brand svg { width: 2.45em; height: 2em; }
+
+.inner p {
+  border-left: 1.5px solid var(--orange);
+  padding-inline: 2.15em;
+  line-height: 2.15;
+}
+
+.location svg, .credit svg {
+  width: 1.52em;
+  height: 1.52em;
+  stroke-width: 2.5;
+}
+
+.inner .credit { padding-right: 0; }
+.credit svg { width: 1.85em; height: 1.85em; }
+
+.portfolio {
+  display: inline-block;
+  color: var(--orange);
+  font-weight: 750;
+  white-space: nowrap;
+  padding-block: .35em;
+  margin-block: -.35em;
+}
+
+.portfolio:is(:hover, :focus-visible) {
+  text-decoration: underline var(--orange);
+  text-underline-offset: .22em;
+  text-shadow: 0 0 .65em #ff680080;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .portfolio {
+    background: linear-gradient(110deg, var(--orange) 40%, #fff2bf 50%, var(--orange) 60%) 100% 50% / 280% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s ease-in-out infinite;
+  }
+}
+
+@keyframes shine {
+  0% { background-position-x: 100%; }
+  38%, 100% { background-position-x: 0%; }
+}
+
+@media (max-width: 1300px) {
+  .inner {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 1.5em 0;
+    padding-block: 2.2em;
+    font-size: 1.1em;
+  }
+  .inner .copyright {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-left: 0;
+    border-top: 1px solid #ff65004d;
+    padding: 1.2em 0 0;
+    text-align: center;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 2.25rem 1.25rem 1.75rem;
+    font-size: 1em;
+  }
+  .brand { margin: 0; font-size: 1.45rem; }
+  .inner p { border: 0; padding: 0; line-height: 1.45; }
+  .inner .copyright { grid-area: 4 / 1; font-size: .9em; }
+  .copyright span { display: block; }
+  .credit { white-space: normal; }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 4600" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="fold" x1="0" x2="1" y1="0" y2=".04">
+      <stop stop-color="#050404" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#050404" stop-opacity=".84"/>
+      <stop offset=".9" stop-color="#251912"/>
+      <stop offset="1" stop-color="#0b0806"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#d64a00" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#ff5800" stop-opacity=".35"/>
+      <stop offset=".48" stop-color="#ff7b18"/>
+      <stop offset=".52" stop-color="#ffce84"/>
+      <stop offset=".57" stop-color="#ff6500"/>
+      <stop offset="1" stop-color="#ff5b00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".35" x2=".65" y1="0" y2="1">
+      <stop stop-color="#ff5c00" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#ff6200" stop-opacity=".15"/>
+      <stop offset=".47" stop-color="#ff6200" stop-opacity=".78"/>
+      <stop offset=".62" stop-color="#712200" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#080504" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V5" stroke="#ffdbb3" stroke-opacity=".08" stroke-width="1.5"/>
+    </pattern>
+    <path id="left" d="M-18 610C205 1170 -36 1255 125 1590S72 2290 -10 2600Z"/>
+    <path id="right" d="M1620 735C1370 1250 1690 1450 1515 2040S1660 2550 1610 3200Z"/>
+    <path id="lower" d="M-15 2360C240 3020 -20 3420 94 3730S110 4340 -15 4610Z"/>
+    <path id="hem" d="M1610 3380C1440 3700 1660 4110 1270 4490L1100 4600H1610Z"/>
+  </defs>
+  <g fill="url(#fold)">
+    <use href="#left"/>
+    <use href="#right"/>
+    <use href="#lower"/>
+    <use href="#hem"/>
+  </g>
+  <g fill="url(#mesh)">
+    <use href="#left"/>
+    <use href="#right"/>
+    <use href="#lower"/>
+    <use href="#hem"/>
+  </g>
+  <g fill="url(#silk)">
+    <path d="M-22 900Q8 1300 113 1565C32 1390 90 1060 -22 900Z"/>
+    <path d="M1610 1430C1560 1930 1590 1930 1430 2260Q1640 2000 1610 1430Z"/>
+    <path d="M-12 2630Q170 2980 78 3440C92 3100 45 3060 -12 2630Z"/>
+    <path d="M1610 3700Q1560 4300 1270 4490C1500 4350 1590 4000 1610 3700Z"/>
+  </g>
+  <g stroke="url(#light)" stroke-width="2">
+    <path d="M-22 900Q8 1300 113 1565"/>
+    <path d="M1610 1430C1560 1930 1590 1930 1430 2260"/>
+    <path d="M-12 2630Q170 2980 78 3440"/>
+    <path d="M1610 3700Q1560 4300 1270 4490"/>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg viewBox="0 0 400 294" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="edge" x2=".75" y2="1">
+      <stop stop-color="#77300b"/>
+      <stop offset=".16" stop-color="#fff3dc"/>
+      <stop offset=".26" stop-color="#ff7c16"/>
+      <stop offset=".48" stop-color="#55230a"/>
+      <stop offset=".76" stop-color="#ff5a00"/>
+      <stop offset=".91" stop-color="#ffbd67"/>
+      <stop offset="1" stop-color="#461604"/>
+    </linearGradient>
+    <radialGradient id="body" cx=".51" cy=".02" r=".97">
+      <stop stop-color="#ffca99"/>
+      <stop offset=".05" stop-color="#a9653a"/>
+      <stop offset=".19" stop-color="#512e1e"/>
+      <stop offset=".52" stop-color="#291811"/>
+      <stop offset=".92" stop-color="#130b08"/>
+      <stop offset="1" stop-color="#080402"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="1" x2=".85" y2=".22">
+      <stop stop-color="#ff5e00"/>
+      <stop offset=".25" stop-color="#fff2cf"/>
+      <stop offset=".4" stop-color="#ff7d14"/>
+      <stop offset=".72" stop-color="#fff3da"/>
+      <stop offset="1" stop-color="#ff9d25"/>
+    </linearGradient>
+    <linearGradient id="mark" x2="0" y2="1">
+      <stop stop-color="#ffe18a"/>
+      <stop offset=".3" stop-color="#ff9e10"/>
+      <stop offset=".8" stop-color="#ff6800"/>
+      <stop offset="1" stop-color="#ffb62e"/>
+    </linearGradient>
+    <radialGradient id="dot" cx=".3" cy=".24" r=".84">
+      <stop stop-color="#a86741"/>
+      <stop offset=".43" stop-color="#62341c"/>
+      <stop offset=".85" stop-color="#281108"/>
+      <stop offset="1" stop-color="#fe741f"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="6" dy="10" stdDeviation="8" flood-color="#040100" flood-opacity=".97"/>
+    </filter>
+    <path id="chat" d="M89 18Q55 19 35 45Q17 69 15 115C13 154 17 171 43 190L34 226Q33 235 44 230L96 199L165 198Q212 198 231 171Q247 151 248 91Q250 47 220 28Q205 18 175 18Z"/>
+    <path id="question" d="M94 81Q96 49 132 48Q168 47 168 76Q168 93 147 104Q136 110 135 126H112Q111 101 130 91Q145 84 145 74Q144 65 132 65Q118 65 117 82ZM134 149A13 13 0 1 1 108 149A13 13 0 1 1 134 149Z"/>
+    <g id="bubble">
+      <use href="#chat" stroke="#ff6200" stroke-width="5" filter="url(#glow)"/>
+      <use href="#chat" transform="translate(4 4)" fill="#230e04" stroke="url(#edge)" stroke-width="5"/>
+      <use href="#chat" fill="url(#body)" stroke="url(#edge)" stroke-width="3"/>
+      <path d="M19 147Q13 24 96 20L180 20Q209 21 224 37" fill="none" stroke="url(#shine)" stroke-width="2"/>
+      <path d="M25 135Q18 44 76 29Q140 12 207 34" fill="none" stroke="#ffd8aa" stroke-width="6" opacity=".52" filter="url(#glow)"/>
+      <path d="M47 228L95 199L162 198" stroke="#ff6000" stroke-width="3" fill="none" filter="url(#glow)"/>
+    </g>
+  </defs>
+  <g transform="translate(385 71) scale(-.86 .86)">
+    <use href="#bubble"/>
+    <circle cx="84" cy="107" r="15" fill="url(#dot)"/>
+    <circle cx="136" cy="107" r="15" fill="url(#dot)"/>
+  </g>
+  <g filter="url(#shadow)">
+    <use href="#bubble"/>
+    <use href="#question" fill="#ff6100" stroke="#ff5100" stroke-width="12" filter="url(#glow)"/>
+    <use href="#question" fill="#e83d00" transform="translate(2 4)"/>
+    <use href="#question" fill="url(#mark)" stroke="url(#shine)" stroke-width="2"/>
+  </g>
+</svg>

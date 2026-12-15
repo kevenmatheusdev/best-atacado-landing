@@ -1,0 +1,229 @@
+.section {
+  font-size: min(1rem, .9vw);
+  color: #fff;
+  padding: 10.5em 0 7em;
+  overflow: clip;
+}
+
+.layout {
+  width: 94.875em;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 42em 1fr;
+  gap: 1.1em;
+}
+
+.intro { padding-top: 1.65em; }
+
+.label {
+  width: fit-content;
+  border-bottom: 2px solid #f66e0b;
+  padding-bottom: .45em;
+  font-size: 1.55em;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+.title {
+  margin: .28em 0 .52em;
+  font-size: 4.9em;
+  line-height: .97;
+  letter-spacing: -.04em;
+  font-weight: 800;
+}
+
+.title span { color: #ff6500; }
+
+.description {
+  max-width: 21em;
+  font-size: 1.8em;
+  font-weight: 500;
+  line-height: 1.44;
+  letter-spacing: -.025em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 25.5em 26.75em;
+  gap: 1.75em;
+  align-items: center;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: max(1.5px, .16em) solid transparent;
+  border-radius: 3.1em;
+  background:
+    linear-gradient(120deg, #0c0908, #070606 70%, #100b09) padding-box,
+    linear-gradient(120deg, #ff8800, #ffbb3a 15%, #ce4200 44%, #ff8900 68%, #a43a00) border-box;
+  box-shadow: .3em .55em .4em #020100ad, 0 1.5em 2em -1.8em #ff6200;
+  transform: perspective(115em) rotateY(-8deg) rotateX(6deg) skewX(-5deg);
+  transition: scale .28s ease, box-shadow .28s ease;
+}
+
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: .15em;
+  border-radius: 100%;
+  background: linear-gradient(90deg, #ff6000, #fff9ce, #ff6000);
+  box-shadow: 0 0 .45em #ff7000, 0 0 1.05em .15em #ff5700;
+}
+
+.card::before { top: -.15em; left: 12%; }
+.card::after { bottom: -.15em; right: 20%; }
+
+.instagram {
+  --accent: #ff9400;
+  --glow: #ff228c77;
+  --button: linear-gradient(55deg, #ffb900 3%, #ff3a36 34%, #f2159d 60%, #8426f3);
+  height: 33.5em;
+  padding-top: 10.2em;
+  translate: 0 1.25em;
+}
+
+.whatsapp {
+  --accent: #00c817;
+  --glow: #00d6006b;
+  --button: linear-gradient(115deg, #009c0a, #00b70b);
+  height: 38em;
+  padding-top: 10.25em;
+}
+
+.card h3 {
+  margin: 0;
+  font-weight: 800;
+  font-size: 2.83em;
+  line-height: 1.04;
+  letter-spacing: -.064em;
+}
+
+.card strong {
+  font-size: 1.12em;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.card p {
+  margin-top: 1.3em;
+  font-size: 1.515em;
+  letter-spacing: -.035em;
+  line-height: 1.31;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  margin: auto 0 1.7em;
+  width: 86%;
+  min-height: 2.9em;
+  border-radius: 1.2em;
+  font-size: 1.64em;
+  letter-spacing: -.05em;
+  font-weight: 800;
+  background: var(--button);
+  box-shadow: 0 .15em 1.15em var(--glow), inset 0 1px #ffffff30;
+}
+
+.action svg { width: 1.42em; height: 1.42em; }
+.action svg:last-child { width: 1.2em; }
+.whatsapp .action { font-size: 1.75em; margin-bottom: 1.56em; }
+.whatsapp .action svg:first-child { width: 1.8em; height: 1.8em; }
+
+.logo {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  filter: drop-shadow(.45em 1em 1.3em var(--glow));
+}
+
+.instagram .logo {
+  top: -4.7em;
+  width: 12.3em;
+  aspect-ratio: 1;
+  border-radius: 29%;
+  transform: skewX(-3deg);
+  background:
+    radial-gradient(ellipse 85% 82% at 17% 103%, #ffd943 4%, #ff8c00 35%, transparent 82%),
+    linear-gradient(25deg, #ff6600 5%, #ff125e 38%, #d117d2 70%, #5835e7);
+  box-shadow: inset 1px 2px 4px #ffffff9c, inset -.3em -.55em 1em #94044266, .25em .65em #c31b58;
+}
+
+.instagram .logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 10% 7% at 24% 26%, #fff, transparent),
+    radial-gradient(ellipse 12% 7% at 70% 67%, #ffe2dea1, transparent),
+    linear-gradient(135deg, #ffffff40, transparent 52%);
+}
+
+.instagram .logo svg {
+  width: 94%;
+  filter: drop-shadow(.12em .25em .05em #dcb9d2) drop-shadow(0 .2em .28em #89003d99);
+}
+
+.whatsapp .logo { top: -5.4em; width: 15.5em; }
+.whatsapp .logo svg {
+  width: 100%;
+  color: #f5f6f3;
+  filter: drop-shadow(.18em .24em #008907) drop-shadow(.25em .45em #00580b);
+}
+.whatsapp .logo path:first-child { fill: #00b611; stroke-width: 2; }
+.whatsapp .logo path:last-child { filter: drop-shadow(.12px .32px .15px #087b17); }
+
+@media (hover: hover) {
+  .card:hover {
+    z-index: 2;
+    scale: 1.075;
+    box-shadow: 0 0 2em #ff660055, 0 1.2em 3em -.7em var(--glow);
+  }
+}
+
+.card:focus-visible {
+  z-index: 2;
+  scale: 1.075;
+  outline: 3px solid white;
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .card:focus-visible { scale: 1; filter: brightness(1.12); }
+}
+
+@media (max-width: 1100px) {
+  .section { font-size: min(1rem, 1.55vw); padding: 4rem 0; }
+  .layout { width: min(54em, 100% - 3rem); grid-template-columns: 1fr; gap: 8em; }
+  .intro { padding: 0; text-align: center; }
+  .label, .description { margin-inline: auto; }
+  .title { font-size: 4.5em; }
+  .description { max-width: 27em; font-size: 1.5em; }
+  .card { transform: perspective(115em) rotateY(-5deg) rotateX(4deg) skewX(-3deg); }
+}
+
+@media (max-width: 680px) {
+  .section { font-size: min(.85rem, 3.1vw); padding: 3.5rem 0; }
+  .layout { width: min(32rem, 100% - 2.5rem); gap: 8em; }
+  .intro { text-align: left; }
+  .label { margin: 0; font-size: clamp(.8rem, 3.55vw, 1rem); }
+  .title { font-size: clamp(1.95rem, 10vw, 3.5rem); line-height: 1.02; margin-block: .5em; }
+  .description { font-size: 1.0625rem; max-width: none; }
+  .cards { grid-template-columns: 1fr; justify-items: center; gap: 8.5em; }
+  .card { width: 26.75em; translate: none; transform: rotate(-1.5deg); }
+  .whatsapp { transform: rotate(1.5deg); }
+  .card p { font-size: max(1rem, 1.515em); }
+  .action { min-height: max(3rem, 2.9em); }
+}
